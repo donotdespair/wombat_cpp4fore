@@ -342,7 +342,7 @@ The numerical integration procedure to sample random draws from the joint predic
 
 :::
 
-[![](StealLikeBayes.png){.absolute top=350 left=650 width="350"}](https://bsvars.org/StealLikeBayes/){style="position: static;"}
+[![](StealLikeBayes.png){.absolute top=320 left=650 width="300"}](https://bsvars.org/StealLikeBayes/){style="position: static;"}
 
 
 
