@@ -4,13 +4,6 @@
 using namespace Rcpp;
 using namespace arma;
 
-// [[Rcpp::export]]
-vec rw (
-    int T
-) {
-  return cumsum(randn(T));
-} // END rw
-
 
 // [[Rcpp::export]]
 mat bar (
@@ -28,10 +21,16 @@ mat bar (
     for (int i = 0; i < p; i++) {
     x.col(i)      = data.rows(p - 1 - i, T + p - 2 - i);   // create lagged data matrices
     }
-  
+    
+    mat A           = V_inv + x.t() * x;                    // precision matrix of the posterior
+    mat W           = inv(trimatu(chol(A)));                // fast triangular inverse R^{-1}
+    mat V_post      = W * W.t();                            // posterior covariance matrix
+    
     // Exercise:
     //*********************************/
-    // 1. Compute posterior covariance and mean for autoregressive parameters
+    // 1. Compute posterior mean for autoregressive parameters
+    vec m_post;
+
     // 2. Sample random draws from the posterior distribution of the autoregressive parameters 
     // 3. Save the draws in an pxS matrix alpha_post and return it
     mat alpha_post(S, p);                                   // matrix to store posterior draws
@@ -57,9 +56,15 @@ bar_r = function(
     x[, i]    = data[(p - i + 1):(T + p - i)]               # create lagged data matrices
   }
 
+  A           = V_inv + t(x) %*% x                          # precision matrix of the posterior
+  W           = backsolve(chol(A), diag(p))                 # fast triangular inverse R^{-1}
+  V_post      = W %*% t(W)                                  # posterior covariance matrix
+  
   # Exercise:
   #*********************************
   # 1. Compute posterior covariance and mean for autoregressive parameters
+  # m_post
+
   # 2. Sample random draws from the posterior distribution of the autoregressive parameters
   # 3. Save the draws in an pxS matrix alpha_post and return it
   alpha_post  = matrix(NA, S, p)                            # matrix to store posterior draws
@@ -68,7 +73,7 @@ bar_r = function(
 } # end bar_r
 
 set.seed(123)
-rw_data = rw(100)
+rw_data = cumsum(rnorm(100))
 bench::mark(
     bar(S = 10, rw_data, p = 4),
     bar_r(S = 10, rw_data, p = 4),

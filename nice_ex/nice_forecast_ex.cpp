@@ -6,13 +6,6 @@
 using namespace Rcpp;
 using namespace arma;
 
-// [[Rcpp::export]]
-vec rw (
-    int T
-) {
-  return cumsum(randn(T));
-} // END rw
-
 
 // [[Rcpp::export]]
 mat bar (
@@ -116,7 +109,7 @@ S       = 1000
 p       = 4
 T       = p + 200
 horizon = 20
-rw_data = rw(T)
+rw_data = cumsum(rnorm(200))
 post    = bar(S, rw_data, p)
 
 fore      = forecast(post, rw_data, horizon)

@@ -4,13 +4,6 @@
 using namespace Rcpp;
 using namespace arma;
 
-// [[Rcpp::export]]
-vec rw (
-    int T
-) {
-  return cumsum(randn(T));
-} // END rw
-
 
 // [[Rcpp::export]]
 mat bar (
@@ -72,7 +65,7 @@ bar_r = function(
 } # end bar_r
 
 set.seed(123)
-rw_data = rw(100)
+rw_data = cumsum(rnorm(100))
 bench::mark(
     bar(S = 10, rw_data, p = 4),
     bar_r(S = 10, rw_data, p = 4),
