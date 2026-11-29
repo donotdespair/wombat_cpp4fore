@@ -214,8 +214,7 @@ nicerw(10)                                            # use the function for com
 
 Consider a zero-mean AR(p) model with unit error term variance:
 \begin{align*}
-y_t &= \alpha_1 y_{t-1} + \dots + \alpha_p y_{t-p} + \epsilon_t\\
-\epsilon_t &\sim N(0, 1)
+y_t &= \alpha_1 y_{t-1} + \dots + \alpha_p y_{t-p} + \epsilon_t,\qquad\epsilon_t \sim N(0, 1)
 \end{align*}
 Written in a matrix form as:
 \begin{align*}
@@ -223,8 +222,8 @@ Written in a matrix form as:
 \end{align*}
 with the prior distribution:
 \begin{align*}
-\boldsymbol\alpha &\sim N_p\left(\mathbf{0}, \mathbf{V}\right)\\
-\mathbf{V} &= \text{diag}\left((1:p)^{-1}\right)
+\boldsymbol\alpha &\sim N_p\left(\mathbf{0}, \mathbf{V}\right),\qquad
+\mathbf{V} = \text{diag}\left((1:p)^{-1}\right)
 \end{align*}
 
 The posterior distribution of $\boldsymbol\alpha$ is:
@@ -343,7 +342,7 @@ The numerical integration procedure to sample random draws from the joint predic
 
 :::
 
-[![](StealLikeBayes.png){.absolute top=450 left=600 width="450"}](https://bsvars.org/StealLikeBayes/){style="position: static;"}
+[![](StealLikeBayes.png){.absolute top=350 left=650 width="350"}](https://bsvars.org/StealLikeBayes/){style="position: static;"}
 
 
 

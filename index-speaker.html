@@ -413,13 +413,12 @@
 <section id="bayesian-estimation-of-autoregressions-1" class="slide level2" data-background-color="#f9c1ea">
 <h2><span style="color: #006060;">Bayesian estimation of autoregressions</span></h2>
 <p>Consider a zero-mean AR(p) model with unit error term variance: <span class="math display">\[\begin{align*}
-y_t &amp;= \alpha_1 y_{t-1} + \dots + \alpha_p y_{t-p} + \epsilon_t\\
-\epsilon_t &amp;\sim N(0, 1)
+y_t &amp;= \alpha_1 y_{t-1} + \dots + \alpha_p y_{t-p} + \epsilon_t,\qquad\epsilon_t \sim N(0, 1)
 \end{align*}\]</span> Written in a matrix form as: <span class="math display">\[\begin{align*}
 \mathbf{y} &amp;= \mathbf{x}\boldsymbol\alpha + \boldsymbol\epsilon
 \end{align*}\]</span> with the prior distribution: <span class="math display">\[\begin{align*}
-\boldsymbol\alpha &amp;\sim N_p\left(\mathbf{0}, \mathbf{V}\right)\\
-\mathbf{V} &amp;= \text{diag}\left((1:p)^{-1}\right)
+\boldsymbol\alpha &amp;\sim N_p\left(\mathbf{0}, \mathbf{V}\right),\qquad
+\mathbf{V} = \text{diag}\left((1:p)^{-1}\right)
 \end{align*}\]</span></p>
 <p>The posterior distribution of <span class="math inline">\(\boldsymbol\alpha\)</span> is: <span class="math display">\[\begin{align*}
 \boldsymbol\alpha \mid \mathbf{y}, \mathbf{x} &amp;\sim N_p\left( \bar{\boldsymbol\alpha}, \bar{\mathbf{V}} \right)\\
@@ -570,7 +569,7 @@ p&amp;(\boldsymbol\alpha \mid \mathbf{y}, \mathbf{x}) d\boldsymbol\alpha
 </div>
 </div>
 </div>
-<p><a href="https://bsvars.org/StealLikeBayes/" style="position: static;"><img data-src="StealLikeBayes.png" class="absolute" style="top: 450px; left: 600px; width: 450px; "></a></p>
+<p><a href="https://bsvars.org/StealLikeBayes/" style="position: static;"><img data-src="StealLikeBayes.png" class="absolute" style="top: 350px; left: 650px; width: 350px; "></a></p>
 </section></section>
 <section id="whats-next" class="title-slide slide level1 center" data-background-color="#f9c1ea">
 <h1><span style="color: #006060;">What’s next?</span></h1>
