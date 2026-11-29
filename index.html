@@ -205,14 +205,14 @@
 </section>
 <section id="about-me" class="slide level2" data-background-color="#f9c1ea">
 <h2><span style="color: #006060;">About me</span></h2>
-<p><a href="https://github.com/donotdespair">Tomasz Woźniak</a></p>
+<h3 id="tomasz-woźniak"><a href="https://github.com/donotdespair">Tomasz Woźniak</a></h3>
 <ul>
 <li><strong>R</strong> enthusiast and specialised user for 18 years</li>
 <li><strong>C++</strong> coder since 2021</li>
 <li>associate editor of the <a href="https://journal.r-project.org/">R Journal</a></li>
-<li>author of <strong>R</strong> packages <a href="https://bsvars.org/bsvars/"><strong>bsvars</strong></a>, <a href="https://bsvars.org/bsvarSIGNs/"><strong>bsvarSIGNs</strong></a>, <a href="https://bsvars.org/bpvars/"><strong>bpvars</strong></a>, <a href="https://bsvars.org/bvars/"><strong>bvars</strong></a>, and <a href="https://bsvars.org/StealLikeBayes/"><strong>StealLikeBayes</strong></a></li>
+<li>author of <strong>R</strong> packages</li>
 </ul>
-<p><img data-src="bsvars.org.png" class="absolute" style="top: 350px; left: 25px; width: 170px; "> <img data-src="bsvars.png" class="absolute" style="top: 350px; left: 195px; width: 170px; "> <img data-src="bsvarSIGNs.png" class="absolute" style="top: 350px; left: 365px; width: 170px; "> <img data-src="bpvars.png" class="absolute" style="top: 350px; left: 535px; width: 170px; "> <img data-src="bvars.png" class="absolute" style="top: 346px; left: 705px; width: 175px; "> <img data-src="StealLikeBayes.png" class="absolute" style="top: 350px; left: 875px; width: 170px; "></p>
+<p><a href="https://bsvars.org/" style="position: static;"><img data-src="bsvars.org.png" class="absolute" style="top: 390px; left: 25px; width: 170px; "></a> <a href="https://bsvars.org/bsvars/" style="position: static;"><img data-src="bsvars.png" class="absolute" style="top: 390px; left: 195px; width: 170px; "></a> <a href="https://bsvars.org/bsvarSIGNs/" style="position: static;"><img data-src="bsvarSIGNs.png" class="absolute" style="top: 390px; left: 365px; width: 170px; "></a> <a href="https://bsvars.org/bpvars/" style="position: static;"><img data-src="bpvars.png" class="absolute" style="top: 390px; left: 535px; width: 170px; "></a> <a href="https://bsvars.org/bvars/" style="position: static;"><img data-src="bvars.png" class="absolute" style="top: 386px; left: 705px; width: 175px; "></a> <a href="https://bsvars.org/StealLikeBayes/" style="position: static;"><img data-src="StealLikeBayes.png" class="absolute" style="top: 390px; left: 875px; width: 170px; "></a></p>
 </section>
 <section id="motivation" class="slide level2" data-background-color="#f9c1ea">
 <h2><span style="color: #006060;">Motivation</span></h2>
@@ -232,11 +232,29 @@
 </ul></li>
 </ul>
 </section>
+<section id="motivation-1" class="slide level2" data-background-color="#f9c1ea">
+<h2><span style="color: #006060;">Motivation</span></h2>
+<div style="font-size: 1.4em;">
+<div class="callout callout-caution callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Additional resources!</strong></p>
+</div>
+<div class="callout-content">
+<p>Have a look at my article on <a href="https://gallery.rcpp.org/articles/simulation-smoother-using-rcpparmadillo/"><em>Simulation Smoother using RcppArmadillo</em></a> at <em>Rcpp Gallery</em>.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
 <section id="objectives-for-this-session" class="slide level2" data-background-color="#f9c1ea">
 <h2><span style="color: #006060;">Objectives for this session</span></h2>
 <ul>
 <li>to facilitate working with <strong>C++</strong> in <strong>R</strong> applications</li>
-<li>to perform a sequence of exercises</li>
+<li>to perform a sequence of exercises with application to forecasting with Bayesian autoregressions</li>
 <li>to focus on:
 <ul>
 <li>basic programming structures</li>
@@ -245,19 +263,26 @@
 <li>linear algebra</li>
 <li>random number generation</li>
 </ul></li>
-<li>a first look into <strong>R</strong> package using <strong>C++</strong> code</li>
+<li>to create a structure for <strong>C++</strong> project
+<ul>
+<li>headers and dependencies</li>
+<li><strong>C++</strong> functions from <strong>R</strong> packages</li>
+</ul></li>
+<li>to have a first look into an <strong>R</strong> package using <strong>C++</strong> code</li>
 </ul>
 </section>
 <section id="materials-for-this-session" class="slide level2" data-background-color="#f9c1ea">
 <h2><span style="color: #006060;">Materials for this session</span></h2>
 <ul>
-<li>Lecture slides</li>
-<li><strong>C++</strong> scripts:
+<li>workshop slides</li>
+<li>exercises in <strong>C++</strong>:
 <ul>
-<li><a href="https://github.com/donotdespair/wombat_cpp4Rapp/blob/master/nicerw.R"><code>nicerw.R</code></a></li>
-<li><a href="https://github.com/donotdespair/wombat_cpp4Rapp/blob/master/nicelr.cpp"><code>nicelr.cpp</code></a></li>
-<li><a href="https://github.com/donotdespair/wombat_cpp4Rapp/blob/master/nicerig2.cpp"><code>nicerig2.cpp</code></a></li>
+<li><a href="https://github.com/donotdespair/wombat_cpp4fore/blob/master/nice_ex/nice_rw_ex.R"><code>nice_rw._ex.R</code></a></li>
+<li><a href="https://github.com/donotdespair/wombat_cpp4fore/blob/master/nice_ex/nice_bar_ex.cpp"><code>nice_bar_ex.cpp</code></a></li>
+<li><a href="https://github.com/donotdespair/wombat_cpp4fore/blob/master/nice_ex/nice_forecast_ex.cpp"><code>nice_forecast_ex.cpp</code></a></li>
 </ul></li>
+<li>materials in the <a href="https://github.com/donotdespair/15steps2nicepackage">15 steps to nicepackage</a> repository</li>
+<li>how to contribute to the <a href="https://bsvars.org/StealLikeBayes/">StealLikeBayes</a> package</li>
 </ul>
 </section>
 <section id="learning-resources" class="slide level2" data-background-color="#f9c1ea">
@@ -280,9 +305,6 @@
 <h2><span style="color: #006060;">Preparation</span></h2>
 <ul>
 <li>Follow the instructions from Section 1.3. by <a href="https://cran.r-project.org/web/packages/Rcpp/vignettes/Rcpp-FAQ.pdf">Eddelbuettel &amp; François (2023)</a></li>
-</ul>
-<p><span class="math display">\[ \]</span></p>
-<ul>
 <li>Install a <strong>C++</strong> compiler:
 <ul>
 <li>Windows: install <a href="https://cran.r-project.org/bin/windows/Rtools/"><strong>RTools</strong></a></li>
@@ -296,56 +318,47 @@
 <span id="cb1-2"><a href="" aria-label="2"></a><span class="fu">install.packages</span>(RcppArmadillo); <span class="fu">library</span>(RcppArmadillo)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <ul>
-<li>Check if the installation is successful. Source the file <a href="https://github.com/donotdespair/wombat_cpp4Rapp/blob/master/preparation/nicetry.cpp"><code>nicetry.cpp</code></a> in RStudio by executing: <code>Rcpp::sourceCpp("nicetry.cpp")</code>. If you see a matrix with values 1, 2, and 3 in R, you’re good to go for the workshop.</li>
+<li>Check if the installation is successful by running in <strong>R</strong>:</li>
 </ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="" aria-label="1"></a>Rcpp<span class="sc">::</span><span class="fu">cppFunction</span>(<span class="st">'NumericVector nice (double n) {return {0,n};}'</span>)</span>
+<span id="cb2-2"><a href="" aria-label="2"></a><span class="fu">nice</span>(<span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0 3</code></pre>
+</div>
+</div>
 </section>
 <section>
 <section id="the-first-steps-with-c" class="title-slide slide level1 center" data-background-color="#f9c1ea">
 <h1><span style="color: #006060;">The first steps with C++</span></h1>
 
 </section>
-<section id="the-first-steps-with-c-1" class="slide level2" data-background-color="#f9c1ea">
-<h2><span style="color: #006060;">The first steps with C++</span></h2>
-<p>Consider the following <strong>C++</strong> applications in <strong>R</strong>:</p>
-<ul>
-<li>Define a <strong>C++</strong> function in an <strong>R</strong> script
-<ul>
-<li>promptly available for fast computations</li>
-</ul></li>
-<li>Develop a <strong>C++</strong> function in a <code>.cpp</code> file
-<ul>
-<li>perfect for developing, testing, and benchmarking</li>
-</ul></li>
-<li>Use a function from a <code>*.cpp</code> file in <strong>R</strong> computations
-<ul>
-<li>perfect for elaborate projects</li>
-</ul></li>
-<li>Develop an <strong>R</strong> package using <strong>C++</strong> code
-<ul>
-<li>perfect for sharing your work with the community</li>
-</ul></li>
-</ul>
-</section>
 <section id="define-a-c-function-in-an-r-script" class="slide level2" data-background-color="#f9c1ea">
 <h2><span style="color: #006060;">Define a <strong>C++</strong> function in an <strong>R</strong> script</span></h2>
+<ul>
+<li>Write a <strong>C++</strong> function in an <strong>R</strong> script</li>
+<li>Use <code>Rcpp::cppFunction()</code> to enable the function in <strong>R</strong></li>
+</ul>
+<p>A <code>nice_rw_ex.cpp</code> file sample contents:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="" aria-label="1"></a>Rcpp<span class="sc">::</span><span class="fu">cppFunction</span>(                                    <span class="co"># enables your C++ function in R</span></span>
-<span id="cb2-2"><a href="" aria-label="2"></a>  <span class="at">depends =</span> <span class="st">"RcppArmadillo"</span>,                          <span class="co"># use RcppArmadillo</span></span>
-<span id="cb2-3"><a href="" aria-label="3"></a>  <span class="st">'DataFrame nicerw (int n) {                        // define the function and its argument</span></span>
-<span id="cb2-4"><a href="" aria-label="4"></a><span class="st">    arma::vec rw(n, arma::fill::randn);               // fill a vector with random draws</span></span>
-<span id="cb2-5"><a href="" aria-label="5"></a><span class="st">    for (int i=1; i&lt;n; i++) {                         // specify a loop</span></span>
-<span id="cb2-6"><a href="" aria-label="6"></a><span class="st">      rw[i] += rw[i-1];                               // update the vector elements</span></span>
-<span id="cb2-7"><a href="" aria-label="7"></a><span class="st">    }</span></span>
-<span id="cb2-8"><a href="" aria-label="8"></a><span class="st">    return DataFrame::create(_["rw"] = rw);           // return a data frame with the vector</span></span>
-<span id="cb2-9"><a href="" aria-label="9"></a><span class="st">  }'</span></span>
-<span id="cb2-10"><a href="" aria-label="10"></a>)</span>
-<span id="cb2-11"><a href="" aria-label="11"></a><span class="fu">set.seed</span>(<span class="dv">1</span>) </span>
-<span id="cb2-12"><a href="" aria-label="12"></a><span class="fu">plot.ts</span>(<span class="fu">nicerw</span>(<span class="dv">100</span>))                                 <span class="co"># use the function to generate and plot the random walk</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="" aria-label="1"></a>Rcpp<span class="sc">::</span><span class="fu">cppFunction</span>(                                    <span class="co"># enables your C++ function in R</span></span>
+<span id="cb4-2"><a href="" aria-label="2"></a>  <span class="at">depends =</span> <span class="st">"RcppArmadillo"</span>,                          <span class="co"># use RcppArmadillo</span></span>
+<span id="cb4-3"><a href="" aria-label="3"></a>  <span class="st">'DataFrame nicerw (int n) {                        // define the function and its argument</span></span>
+<span id="cb4-4"><a href="" aria-label="4"></a><span class="st">    arma::vec rw(n, arma::fill::randn);               // fill a vector with random draws</span></span>
+<span id="cb4-5"><a href="" aria-label="5"></a><span class="st">    for (int i=1; i&lt;n; i++) {                         // specify a loop</span></span>
+<span id="cb4-6"><a href="" aria-label="6"></a><span class="st">      rw[i] += rw[i-1];                               // update the vector elements</span></span>
+<span id="cb4-7"><a href="" aria-label="7"></a><span class="st">    }</span></span>
+<span id="cb4-8"><a href="" aria-label="8"></a><span class="st">    return DataFrame::create(_["rw"] = rw);           // return a data frame with the vector</span></span>
+<span id="cb4-9"><a href="" aria-label="9"></a><span class="st">  }'</span></span>
+<span id="cb4-10"><a href="" aria-label="10"></a>)</span>
+<span id="cb4-11"><a href="" aria-label="11"></a></span>
+<span id="cb4-12"><a href="" aria-label="12"></a><span class="fu">plot.ts</span>(<span class="fu">nicerw</span>(<span class="dv">100</span>))                                 <span class="co"># use the function to generate and plot the random walk</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 
 </div>
 <img data-src="index_files/figure-revealjs/rw1-1.png" width="960" class="r-stretch"></section>
 <section id="define-a-c-function-in-an-r-script-1" class="slide level2" data-background-color="#f9c1ea">
 <h2><span style="color: #006060;">Define a <strong>C++</strong> function in an <strong>R</strong> script</span></h2>
+<div style="font-size: 1.4em;">
 <div class="callout callout-caution callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -356,88 +369,67 @@
 </div>
 <div class="callout-content">
 <ol type="1">
-<li><p>Copy/paste/modify the <strong>C++</strong> function <code>nicerw</code> by the random walk using function <code>cumsum</code>.</p></li>
-<li><p>Write an <strong>R</strong> function that generates a random walk using functions <code>rnorm</code> and <code>cumsum</code>, and returns the <code>vec</code> vector.</p></li>
-<li><p>Benchmark the two functions using <code>microbenchmark::microbenchmark()</code>.</p></li>
+<li>Copy and paste the function definition above and rename the <strong>C++</strong> function</li>
+<li>Replace the for loop with Armadillo’s <code>cumsum</code> to compute the random walk</li>
+<li>Generate random walks using both function and the same seed and compare the outputs</li>
 </ol>
+</div>
 </div>
 </div>
 </div>
 </section>
 <section id="develop-a-c-function-in-a-.cpp-file" class="slide level2" data-background-color="#f9c1ea">
 <h2><span style="color: #006060;">Develop a <strong>C++</strong> function in a <code>.cpp</code> file</span></h2>
-<p>A <code>nicelr.cpp</code> file sample contents:</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp"><span id="cb3-1"><a href="" aria-label="1"></a><span class="pp">#include </span><span class="im">&lt;RcppArmadillo.h&gt;</span><span class="pp">                            </span><span class="co">// include RcppArmadillo header</span></span>
-<span id="cb3-2"><a href="" aria-label="2"></a><span class="co">// [[Rcpp::depends(RcppArmadillo)]]                   // include dependency</span></span>
-<span id="cb3-3"><a href="" aria-label="3"></a></span>
-<span id="cb3-4"><a href="" aria-label="4"></a><span class="kw">using</span> <span class="kw">namespace</span> Rcpp<span class="op">;</span>                                 <span class="co">// declare namespace for Rcpp</span></span>
-<span id="cb3-5"><a href="" aria-label="5"></a><span class="kw">using</span> <span class="kw">namespace</span> arma<span class="op">;</span>                                 <span class="co">// declare namespace for Armadillo</span></span>
-<span id="cb3-6"><a href="" aria-label="6"></a></span>
-<span id="cb3-7"><a href="" aria-label="7"></a><span class="co">// [[Rcpp::export]]                                   // export the following function</span></span>
-<span id="cb3-8"><a href="" aria-label="8"></a>List nicelr <span class="op">(</span>                                         <span class="co">// declare output class and function name</span></span>
-<span id="cb3-9"><a href="" aria-label="9"></a>    vec y<span class="op">,</span>                                            <span class="co">// declare function arguments</span></span>
-<span id="cb3-10"><a href="" aria-label="10"></a>    mat x</span>
-<span id="cb3-11"><a href="" aria-label="11"></a><span class="op">)</span> <span class="op">{</span></span>
-<span id="cb3-12"><a href="" aria-label="12"></a>  vec beta_hat <span class="op">=</span> solve<span class="op">(</span>x<span class="op">.</span>t<span class="op">()</span> <span class="op">*</span> x<span class="op">,</span> x<span class="op">.</span>t<span class="op">()</span> <span class="op">*</span> y<span class="op">);</span>         <span class="co">// compute the OLS estimator</span></span>
-<span id="cb3-13"><a href="" aria-label="13"></a>  <span class="cf">return</span> List<span class="op">::</span>create<span class="op">(</span>_<span class="op">[</span><span class="st">"beta_hat"</span><span class="op">]</span> <span class="op">=</span> beta_hat<span class="op">);</span>      <span class="co">// return the output as a list</span></span>
-<span id="cb3-14"><a href="" aria-label="14"></a><span class="op">}</span></span>
-<span id="cb3-15"><a href="" aria-label="15"></a></span>
-<span id="cb3-16"><a href="" aria-label="16"></a><span class="co">/*** R                                    </span></span>
-<span id="cb3-17"><a href="" aria-label="17"></a><span class="co">x = cbind(rep(1,5),1:5)</span></span>
-<span id="cb3-18"><a href="" aria-label="18"></a><span class="co">y = x %*% c(1,2) + rnorm(5)</span></span>
-<span id="cb3-19"><a href="" aria-label="19"></a><span class="co">nicelr(y, x)                                           # use the function for computation in R</span></span>
-<span id="cb3-20"><a href="" aria-label="20"></a><span class="co">*/</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-</section>
-<section id="use-a-function-from-a-.cpp-file-in-r" class="slide level2" data-background-color="#f9c1ea">
-<h2><span style="color: #006060;">Use a function from a <code>.cpp</code> file in <strong>R</strong></span></h2>
 <ul>
-<li><code>nicelr.cpp</code> file contents:</li>
+<li>prepare a <code>.cpp</code> file with the <strong>C++</strong> function definition</li>
+<li>use <strong>R</strong> code chunk to check and benchmark the function</li>
+<li>use <code>Rcpp::sourceCpp()</code> to enable the function in <strong>R</strong></li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp"><span id="cb4-1"><a href="" aria-label="1"></a><span class="pp">#include </span><span class="im">&lt;RcppArmadillo.h&gt;</span></span>
-<span id="cb4-2"><a href="" aria-label="2"></a><span class="co">// [[Rcpp::depends(RcppArmadillo)]]</span></span>
-<span id="cb4-3"><a href="" aria-label="3"></a></span>
-<span id="cb4-4"><a href="" aria-label="4"></a><span class="kw">using</span> <span class="kw">namespace</span> Rcpp<span class="op">;</span></span>
-<span id="cb4-5"><a href="" aria-label="5"></a><span class="kw">using</span> <span class="kw">namespace</span> arma<span class="op">;</span></span>
-<span id="cb4-6"><a href="" aria-label="6"></a></span>
-<span id="cb4-7"><a href="" aria-label="7"></a><span class="co">// [[Rcpp::export]]</span></span>
-<span id="cb4-8"><a href="" aria-label="8"></a>List nicelr <span class="op">(</span>vec y<span class="op">,</span> mat x<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb4-9"><a href="" aria-label="9"></a>  vec beta_hat <span class="op">=</span> solve<span class="op">(</span>x<span class="op">.</span>t<span class="op">()</span> <span class="op">*</span> x<span class="op">,</span> x<span class="op">.</span>t<span class="op">()</span> <span class="op">*</span> y<span class="op">);</span></span>
-<span id="cb4-10"><a href="" aria-label="10"></a>  <span class="cf">return</span> List<span class="op">::</span>create<span class="op">(</span>_<span class="op">[</span><span class="st">"beta_hat"</span><span class="op">]</span> <span class="op">=</span> beta_hat<span class="op">);</span></span>
-<span id="cb4-11"><a href="" aria-label="11"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp"><span id="cb5-1"><a href="" aria-label="1"></a><span class="pp">#include </span><span class="im">&lt;RcppArmadillo.h&gt;</span><span class="pp">                            </span><span class="co">// include RcppArmadillo header</span></span>
+<span id="cb5-2"><a href="" aria-label="2"></a><span class="co">// [[Rcpp::depends(RcppArmadillo)]]                   // include dependency</span></span>
+<span id="cb5-3"><a href="" aria-label="3"></a></span>
+<span id="cb5-4"><a href="" aria-label="4"></a><span class="kw">using</span> <span class="kw">namespace</span> Rcpp<span class="op">;</span>                                 <span class="co">// declare namespace for Rcpp</span></span>
+<span id="cb5-5"><a href="" aria-label="5"></a><span class="kw">using</span> <span class="kw">namespace</span> arma<span class="op">;</span>                                 <span class="co">// declare namespace for Armadillo</span></span>
+<span id="cb5-6"><a href="" aria-label="6"></a></span>
+<span id="cb5-7"><a href="" aria-label="7"></a><span class="co">// [[Rcpp::export]]                                   // export the following function</span></span>
+<span id="cb5-8"><a href="" aria-label="8"></a>vec nicerw <span class="op">(</span>                                          <span class="co">// declare output class and function name</span></span>
+<span id="cb5-9"><a href="" aria-label="9"></a>    <span class="dt">int</span> T                                             <span class="co">// declare arguments</span></span>
+<span id="cb5-10"><a href="" aria-label="10"></a><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb5-11"><a href="" aria-label="11"></a>  vec rw <span class="op">=</span> randn<span class="op">(</span>T<span class="op">);</span>                                  <span class="co">// generate a vector of random normal variables</span></span>
+<span id="cb5-12"><a href="" aria-label="12"></a>  <span class="cf">return</span> cumsum<span class="op">(</span>rw<span class="op">);</span>                                  <span class="co">// return the cumulative sum</span></span>
+<span id="cb5-13"><a href="" aria-label="13"></a><span class="op">}</span></span>
+<span id="cb5-14"><a href="" aria-label="14"></a></span>
+<span id="cb5-15"><a href="" aria-label="15"></a><span class="co">/*** R                                    </span></span>
+<span id="cb5-16"><a href="" aria-label="16"></a><span class="co">nicerw(10)                                            # use the function for computation in R</span></span>
+<span id="cb5-17"><a href="" aria-label="17"></a><span class="co">*/</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<ul>
-<li><strong>R</strong> script using the function from <code>nicelr.cpp</code>:</li>
-</ul>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="" aria-label="1"></a>Rcpp<span class="sc">::</span><span class="fu">sourceCpp</span>(<span class="st">"nicelr.cpp"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>
-&gt; x = cbind(rep(1, 5), 1:5)
+</section></section>
+<section>
+<section id="bayesian-estimation-of-autoregressions" class="title-slide slide level1 center" data-background-color="#f9c1ea">
+<h1><span style="color: #006060;">Bayesian estimation of autoregressions</span></h1>
 
-&gt; y = x %*% c(1, 2) + rnorm(5)
-
-&gt; nicelr(y, x)
-$beta_hat
-         [,1]
-[1,] 3.334131
-[2,] 1.377746</code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="" aria-label="1"></a>x <span class="ot">=</span> <span class="fu">cbind</span>(<span class="fu">rep</span>(<span class="dv">1</span>,<span class="dv">5</span>),<span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>)</span>
-<span id="cb7-2"><a href="" aria-label="2"></a>y <span class="ot">=</span> x <span class="sc">%*%</span> <span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">2</span>) <span class="sc">+</span> <span class="fu">rnorm</span>(<span class="dv">5</span>)</span>
-<span id="cb7-3"><a href="" aria-label="3"></a><span class="fu">nicelr</span>(y, x)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>$beta_hat
-           [,1]
-[1,] -0.3427045
-[2,]  2.5925851</code></pre>
-</div>
-</div>
 </section>
-<section id="develop-a-c-function-in-a-.cpp-file-1" class="slide level2" data-background-color="#f9c1ea">
-<h2><span style="color: #006060;">Develop a <strong>C++</strong> function in a <code>.cpp</code> file</span></h2>
+<section id="bayesian-estimation-of-autoregressions-1" class="slide level2" data-background-color="#f9c1ea">
+<h2><span style="color: #006060;">Bayesian estimation of autoregressions</span></h2>
+<p>Consider a zero-mean AR(p) model with unit error term variance: <span class="math display">\[\begin{align*}
+y_t &amp;= \alpha_1 y_{t-1} + \dots + \alpha_p y_{t-p} + \epsilon_t\\
+\epsilon_t &amp;\sim N(0, 1)
+\end{align*}\]</span> Written in a matrix form as: <span class="math display">\[\begin{align*}
+\mathbf{y} &amp;= \mathbf{x}\boldsymbol\alpha + \boldsymbol\epsilon
+\end{align*}\]</span> with the prior distribution: <span class="math display">\[\begin{align*}
+\boldsymbol\alpha &amp;\sim N_p\left(\mathbf{0}, \mathbf{V}\right)\\
+\mathbf{V} &amp;= \text{diag}\left((1:p)^{-1}\right)
+\end{align*}\]</span></p>
+<p>The posterior distribution of <span class="math inline">\(\boldsymbol\alpha\)</span> is: <span class="math display">\[\begin{align*}
+\boldsymbol\alpha \mid \mathbf{y}, \mathbf{x} &amp;\sim N_p\left( \bar{\boldsymbol\alpha}, \bar{\mathbf{V}} \right)\\
+\bar{\mathbf{V}} &amp;= \left(\mathbf{x}'\mathbf{x} + \mathbf{V}^{-1}\right)^{-1} \\
+\bar{\boldsymbol\alpha} &amp;= \bar{\mathbf{V}}  \mathbf{x}'\mathbf{y}
+\end{align*}\]</span></p>
+</section>
+<section id="bayesian-estimation-of-autoregressions-2" class="slide level2" data-background-color="#f9c1ea">
+<h2><span style="color: #006060;">Bayesian estimation of autoregressions</span></h2>
+<div style="font-size: 1.4em;">
 <div class="callout callout-caution callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -448,96 +440,60 @@ $beta_hat
 </div>
 <div class="callout-content">
 <ol type="1">
-<li>Extend the <code>nicelr</code> function by computing the estimator of the error term variance to be computed as a real number class <code>double</code>:</li>
+<li>Download and open file <a href="https://github.com/donotdespair/wombat_cpp4fore/blob/master/nice_ex/nice_bar_ex.cpp"><code>nice_ex/nice_bar_ex.cpp</code></a></li>
+<li>Analyse the <strong>C++</strong> code and understand the provided elements of function <code>bar</code></li>
+<li>Provide missing code to compute the posterior mean <span class="math inline">\(\bar{\boldsymbol\alpha}\)</span></li>
+<li>Provide code to sample <code>S</code> random draws from the normal posterior distribution of <span class="math inline">\(\boldsymbol\alpha\)</span></li>
+<li>Do the same for the <strong>R</strong> function <code>bar_r</code> in the <strong>R</strong> chunk at the end of the file</li>
+<li>Compare the outputs of both functions and benchmark their performance</li>
 </ol>
-<p><span class="math display">\[
-\hat\sigma^2 = \frac{1}{T} \left( Y - X\hat\beta \right)'\left( Y - X\hat\beta \right)
-\]</span> 2. Extend the output <code>List</code> to include a new element <code>sigma2_hat</code>.</p>
-<p>Hint: use functions <code>.t()</code>, <code>.n_elem</code> and <code>as_scalar()</code>.</p>
+<p><strong>Hints:</strong></p>
+<ul>
+<li>use <strong>armdillo</strong> functions: <code>*</code> and <code>trans</code> for matrix operations, and <code>mvnrnd</code></li>
+<li>consult the <a href="https://arma.sourceforge.net/docs.html">armadillo documentation</a> for more details.</li>
+</ul>
+</div>
 </div>
 </div>
 </div>
 </section></section>
 <section>
-<section id="some-stats-with-rcpparmadillo" class="title-slide slide level1 center" data-background-color="#f9c1ea">
-<h1><span style="color: #006060;">Some stats with RcppArmadillo</span></h1>
+<section id="bayesian-forecasting-with-ars" class="title-slide slide level1 center" data-background-color="#f9c1ea">
+<h1><span style="color: #006060;">Bayesian forecasting with ARs</span></h1>
 
 </section>
-<section id="some-stats-with-rcpparmadillo-nig2-distribution" class="slide level2" data-background-color="#f9c1ea">
-<h2><span style="color: #006060;">Some stats with RcppArmadillo: NIG2 distribution</span></h2>
-<p><strong>Normal-inverted gamma 2 distribution.</strong></p>
-<p>Random variables, an <span class="math inline">\(N\)</span>-vector <span class="math inline">\(\mathbf{x}\)</span> and a positive scalar, <span class="math inline">\(\sigma^2\)</span>, following the normal-inverted gamma 2 distribution with</p>
+<section id="bayesian-forecasting-with-ars-1" class="slide level2" data-background-color="#f9c1ea">
+<h2><span style="color: #006060;">Bayesian forecasting with ARs</span></h2>
+<p>Model-based one-step-ahead predictive density is normal: <span class="math display">\[\begin{align*}
+p\left(y_{t+1} \mid \boldsymbol\alpha, y_t, \dots, y_{t-p+1}\right) &amp;= N\left(\alpha_1 y_{t} + \dots + \alpha_p y_{t-p+1}, 1\right)
+\end{align*}\]</span> The joint Bayesian predictive density <span class="math inline">\(h\)</span> periods ahead is: <span class="math display">\[\begin{align*}
+p\left(y_{t+1}, \dots, y_{t+h} \mid \mathbf{y}, \mathbf{x}\right) &amp;= \int p\left(y_{T+h}, \dots, y_{T+1} \mid \boldsymbol\alpha, \mathbf{y}, \mathbf{x}\right) p(\boldsymbol\alpha \mid \mathbf{y}, \mathbf{x}) d\boldsymbol\alpha\\
+=\int
+p&amp;\left(y_{T+h} \mid \boldsymbol\alpha, y_{T+h-1}, \dots, y_{T+h-p}\right) \times\\
+&amp;\dots \\
+p&amp;\left(y_{T+1} \mid \boldsymbol\alpha, y_{T}, \dots, y_{T-p+1}\right) \times\\
+p&amp;(\boldsymbol\alpha \mid \mathbf{y}, \mathbf{x}) d\boldsymbol\alpha
+\end{align*}\]</span></p>
+</section>
+<section id="bayesian-forecasting-with-ars-2" class="slide level2" data-background-color="#f9c1ea">
+<h2><span style="color: #006060;">Bayesian forecasting with ARs</span></h2>
+<p>The numerical integration procedure to sample random draws from the joint predictive density, <span class="math inline">\(p\left(y_{T+1}, \dots, y_{T+h} \mid \mathbf{y}, \mathbf{x}\right)\)</span>, is as follows:</p>
+<ol type="1">
+<li>Sample <code>S</code> random draws from the posterior distribution of <span class="math inline">\(\boldsymbol\alpha\)</span> and obtain <span class="math inline">\(\left\{\boldsymbol\alpha^{(s)}\right\}_{s=1}^S\)</span></li>
+<li>For each draw <span class="math inline">\(\boldsymbol\alpha^{(s)}\)</span>, sample the corresponding random draw from the predictive density:</li>
+</ol>
 <ul>
-<li>an <span class="math inline">\(N\)</span>-vector of the mean <span class="math inline">\(\boldsymbol\mu\)</span></li>
-<li>a positive definite <span class="math inline">\(N\times N\)</span> covariance matrix <span class="math inline">\(\boldsymbol\Sigma\)</span></li>
-<li>a positive scale <span class="math inline">\(s\)</span></li>
-<li>a positive shape <span class="math inline">\(\nu\)</span></li>
+<li>Sample <span class="math inline">\(y_{T+1}^{(s)}\)</span> from <span class="math inline">\(N_p\left(\alpha_1^{(s)} y_{T} + \dots + \alpha_p^{(s)} y_{T-p+1}, 1\right)\)</span></li>
+<li>Sample <span class="math inline">\(y_{T+2}^{(s)}\)</span> from <span class="math inline">\(N_p\left(\alpha_1^{(s)} y_{T+1}^{(s)} + \alpha_2^{(s)} y_{T} + \dots + \alpha_p^{(s)} y_{T-p+2}, 1\right)\)</span></li>
+<li>Continue the above steps until <span class="math inline">\(y_{T+h}^{(s)}\)</span> is sampled</li>
 </ul>
-<p><span class="math display">\[ \]</span></p>
-<p><strong>Normal-inverted gamma 2 distribution.</strong> <span class="math display">\[\begin{align*}
-\left(\mathbf{x}, \sigma^2\right) &amp;\sim NIG2\left(\boldsymbol\mu, \boldsymbol\Sigma, s, \nu\right)\\[2ex]
-p\left(\mathbf{x}, \sigma^2\right) &amp;= p\left(\mathbf{x} \mid \sigma^2\right)p\left(\sigma^2\right)\\[2ex]
-\sigma^2 &amp;\sim IG2\left(s, \nu\right)\\
-\mathbf{x} \mid \sigma^2 &amp;\sim N\left(\boldsymbol\mu, \sigma^2\boldsymbol\Sigma\right)
-\end{align*}\]</span></p>
-</section>
-<section id="some-stats-with-rcpparmadillo-nig2-distribution-1" class="slide level2" data-background-color="#f9c1ea">
-<h2><span style="color: #006060;">Some stats with RcppArmadillo: NIG2 distribution</span></h2>
-<p><strong>Normal-inverted gamma 2 distribution.</strong> <span class="math display">\[\begin{align*}
-\left(\mathbf{x}, \sigma^2\right) &amp;\sim NIG2\left(\boldsymbol\mu, \boldsymbol\Sigma, s, \nu\right)\\[2ex]
-p\left(\mathbf{x}, \sigma^2\right) &amp;= p\left(\mathbf{x} \mid \sigma^2\right)p\left(\sigma^2\right)\\[2ex]
-\sigma^2 &amp;\sim IG2\left(s, \nu\right)\\
-\mathbf{x} \mid \sigma^2 &amp;\sim N\left(\boldsymbol\mu, \sigma^2\boldsymbol\Sigma\right)
-\end{align*}\]</span></p>
-<p><span class="math display">\[ \]</span></p>
-<p>To generate a random draw from the normal-inverted gamma 2 distribution:</p>
-<ol type="1">
-<li>Generate a random draw of <span class="math inline">\(\sigma^{2}\)</span> from <span class="math inline">\(IG2(s, \nu)\)</span></li>
-<li>Generate the corresponding random draw of <span class="math inline">\(\mathbf{x}\)</span> from <span class="math inline">\(N\left(\boldsymbol\mu, \sigma^{2}\boldsymbol\Sigma\right)\)</span></li>
-<li>Return the pair <span class="math inline">\(\left\{\mathbf{x}, \sigma^2\right\}\)</span></li>
+<ol start="4" type="1">
+<li>Return a sample from the predictive density <span class="math inline">\(\left\{y_{T+1}^{(s)}, \dots, y_{T+h}^{(s)}\right\}_{s=1}^S\)</span></li>
 </ol>
 </section>
-<section id="some-stats-with-rcpparmadillo-nig2-distribution-2" class="slide level2" data-background-color="#f9c1ea">
-<h2><span style="color: #006060;">Some stats with RcppArmadillo: NIG2 distribution</span></h2>
-<p><span class="math display">\[ \]</span></p>
-<p>To generate a random draw from the normal-inverted gamma 2 distribution:</p>
-<h4 id="generate-a-random-draw-of-sigma2-from-ig2s-nu">Generate a random draw of <span class="math inline">\(\sigma^{2}\)</span> from <span class="math inline">\(IG2(s, \nu)\)</span></h4>
-<ol type="1">
-<li>Generate a random draw from <span class="math inline">\(\chi^2(\nu)\)</span> and save in <code>z</code></li>
-<li>Return <code>s / z</code> as a random draw from <span class="math inline">\(IG2(s, \nu)\)</span></li>
-</ol>
-<h4 id="generate-the-corresponding-random-draw-of-mathbfx-from-nleftboldsymbolmu-sigma2boldsymbolsigmaright">Generate the corresponding random draw of <span class="math inline">\(\mathbf{x}\)</span> from <span class="math inline">\(N\left(\boldsymbol\mu, \sigma^{2}\boldsymbol\Sigma\right)\)</span></h4>
-<ol type="1">
-<li>Compute the Cholesky decomposition of <span class="math inline">\(\sigma^2\boldsymbol\Sigma\)</span> and save in <code>L</code></li>
-<li>Sample an <span class="math inline">\(N\)</span>-vector of independent standard normal random variables and save in <code>y</code></li>
-<li>Return <code>mu + L * y</code> as the random draw from <span class="math inline">\(N\left(\boldsymbol\mu, \sigma^2\boldsymbol\Sigma\right)\)</span></li>
-</ol>
-<h4 id="return-the-pair-leftmathbfx-sigma2right">Return the pair <span class="math inline">\(\left\{\mathbf{x}, \sigma^2\right\}\)</span></h4>
-</section>
-<section id="some-stats-with-rcpparmadillo-nig2-distribution-3" class="slide level2" data-background-color="#f9c1ea">
-<h2><span style="color: #006060;">Some stats with RcppArmadillo: NIG2 distribution</span></h2>
-<p>Contents of a <code>nicerig2.cpp</code> file:</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp"><span id="cb9-1"><a href="" aria-label="1"></a><span class="pp">#include </span><span class="im">&lt;RcppArmadillo.h&gt;</span></span>
-<span id="cb9-2"><a href="" aria-label="2"></a><span class="co">// [[Rcpp::depends(RcppArmadillo)]]</span></span>
-<span id="cb9-3"><a href="" aria-label="3"></a><span class="kw">using</span> <span class="kw">namespace</span> arma<span class="op">;</span></span>
-<span id="cb9-4"><a href="" aria-label="4"></a></span>
-<span id="cb9-5"><a href="" aria-label="5"></a><span class="co">// [[Rcpp::export]]</span></span>
-<span id="cb9-6"><a href="" aria-label="6"></a><span class="dt">double</span> nicerig2 <span class="op">(</span></span>
-<span id="cb9-7"><a href="" aria-label="7"></a>    <span class="at">const</span> <span class="dt">double</span> s<span class="op">,</span> </span>
-<span id="cb9-8"><a href="" aria-label="8"></a>    <span class="at">const</span> <span class="dt">double</span> nu</span>
-<span id="cb9-9"><a href="" aria-label="9"></a><span class="op">)</span> <span class="op">{</span></span>
-<span id="cb9-10"><a href="" aria-label="10"></a>  <span class="dt">double</span> rig2 <span class="op">=</span> s <span class="op">/</span> chi2rnd<span class="op">(</span> nu <span class="op">);</span></span>
-<span id="cb9-11"><a href="" aria-label="11"></a>  <span class="cf">return</span> rig2<span class="op">;</span></span>
-<span id="cb9-12"><a href="" aria-label="12"></a><span class="op">}</span></span>
-<span id="cb9-13"><a href="" aria-label="13"></a></span>
-<span id="cb9-14"><a href="" aria-label="14"></a><span class="co">/*** R</span></span>
-<span id="cb9-15"><a href="" aria-label="15"></a><span class="co">nicerig2(1, 3)</span></span>
-<span id="cb9-16"><a href="" aria-label="16"></a><span class="co">*/</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-</section>
-<section id="some-stats-with-rcpparmadillo-nig2-distribution-4" class="slide level2" data-background-color="#f9c1ea">
-<h2><span style="color: #006060;">Some stats with RcppArmadillo: NIG2 distribution</span></h2>
+<section id="bayesian-forecasting-with-ars-3" class="slide level2" data-background-color="#f9c1ea">
+<h2><span style="color: #006060;">Bayesian forecasting with ARs</span></h2>
+<div style="font-size: 1.4em;">
 <div class="callout callout-caution callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -547,70 +503,92 @@ p\left(\mathbf{x}, \sigma^2\right) &amp;= p\left(\mathbf{x} \mid \sigma^2\right)
 <p><strong>Your turn!</strong></p>
 </div>
 <div class="callout-content">
-<p>Complement the <code>niceig2</code> function with another one that provides a random draw from the normal-inverted gamma 2 distribution.</p>
-<h4 id="use-arguments">Use arguments</h4>
+<ol type="1">
+<li>Download and open file <a href="https://github.com/donotdespair/wombat_cpp4fore/blob/master/nice_ex/nice_forecast_ex.cpp"><code>nice_ex/nice_forecast_ex.cpp</code></a></li>
+<li>Analyse the <strong>C++</strong> code and understand the provided function <code>forecast</code> implementing the above procedure</li>
+<li>Modify the <strong>C++</strong> function <code>forecast_truncated</code> to sample from the predictive density being the truncated normal distribution</li>
+</ol>
 <ul>
-<li>an <span class="math inline">\(N\)</span>-vector <code>mu</code></li>
-<li>an <span class="math inline">\(N\times N\)</span> positive definite matrix <code>Sigma</code></li>
-<li>a positive scalar <code>s</code></li>
-<li>a positive scalar <code>nu</code></li>
+<li>Step 1: Install the <strong>RcppTN</strong> package in <strong>R</strong></li>
+<li>Step 2: Include package <strong>RcppTN</strong> as the dependency in the file: include its header file</li>
+<li>Step 3: Use <strong>C++</strong> function <code>rtn1</code> from package <strong>RcppTN</strong> to implement the truncated normal distribution sampler</li>
 </ul>
-<h4 id="return-a-list-containing">return a list containing</h4>
-<ul>
-<li>the draw of <span class="math inline">\(\sigma^2\)</span></li>
-<li>the draw of <span class="math inline">\(\mathbf{x}\)</span></li>
-</ul>
-<p>Get some help <a href="http://arma.sourceforge.net/docs.html">HERE</a>.</p>
 </div>
 </div>
 </div>
+</div>
+</section></section>
+<section>
+<section id="steps-to-nicepackage" class="title-slide slide level1 center" data-background-color="#f9c1ea">
+<h1><span style="color: #006060;">15 steps to nicepackage</span></h1>
+
 </section>
-<section id="some-stats-with-rcpparmadillo-simulation-smoother" class="slide level2" data-background-color="#f9c1ea">
-<h2><span style="color: #006060;">Some stats with RcppArmadillo: simulation smoother</span></h2>
+<section id="steps-to-nicepackage-1" class="slide level2" data-background-color="#f9c1ea">
+<h2><span style="color: #006060;">15 steps to nicepackage</span></h2>
+<div style="font-size: 1.4em;">
 <div class="callout callout-caution callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
-<p><strong>Additional resources!</strong></p>
+<p><strong>Create an <strong>R</strong> package with <strong>C++</strong> code!</strong></p>
 </div>
 <div class="callout-content">
-<p>Have a look at my article on <a href="https://gallery.rcpp.org/articles/simulation-smoother-using-rcpparmadillo/"><em>Simulation Smoother using RcppArmadillo</em></a> at <em>Rcpp Gallery</em>.</p>
+<ol type="1">
+<li>Download file <a href="https://github.com/donotdespair/15steps2nicepackage/blob/master/nicepackage.R"><code>nicepackage</code></a> from the <a href="https://github.com/donotdespair/15steps2nicepackage">15steps2nicepackage</a> repository</li>
+<li>Follow the instructions in the file to create an <strong>R</strong> package with <strong>C++</strong> code that passess the checks!</li>
+</ol>
+</div>
 </div>
 </div>
 </div>
 </section></section>
 <section>
+<section id="steal-like-bayes" class="title-slide slide level1 center" data-background-color="#f9c1ea">
+<h1><span style="color: #006060;">Steal Like Bayes!</span></h1>
+
+</section>
+<section id="steal-like-bayes-1" class="slide level2" data-background-color="#f9c1ea">
+<h2><span style="color: #006060;">Steal Like Bayes!</span></h2>
+<div style="font-size: 1.4em;">
+<div class="callout callout-caution callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Contribute to an <strong>R</strong> package <strong>StealLikeBayes</strong>!</strong></p>
+</div>
+<div class="callout-content">
+<ol type="1">
+<li>Read section <em>how to contribute</em> to the <a href="https://bsvars.org/StealLikeBayes/">StealLikeBayes</a> package</li>
+<li>Find a function to steal!</li>
+<li>Use AI to work on your PR and become an author of the package!</li>
+</ol>
+</div>
+</div>
+</div>
+</div>
+<p><a href="https://bsvars.org/StealLikeBayes/" style="position: static;"><img data-src="StealLikeBayes.png" class="absolute" style="top: 450px; left: 600px; width: 450px; "></a></p>
+</section></section>
 <section id="whats-next" class="title-slide slide level1 center" data-background-color="#f9c1ea">
 <h1><span style="color: #006060;">What’s next?</span></h1>
-
-</section>
-<section id="whats-next-1" class="slide level2" data-background-color="#f9c1ea">
-<h2><span style="color: #006060;">What’s next?</span></h2>
 <ul>
 <li>Keep programming in <strong>C++</strong> for <strong>R</strong> applications</li>
-<li>Revise solutions to our exercises:
-<ul>
-<li><a href="https://github.com/donotdespair/wombat_cpp4Rapp/blob/master/nicerw_ex.R"><code>nicerw_ex.R</code></a></li>
-<li><a href="https://github.com/donotdespair/wombat_cpp4Rapp/blob/master/nicelr_ex.cpp"><code>nicelr_ex.cpp</code></a></li>
-<li><a href="https://github.com/donotdespair/wombat_cpp4Rapp/blob/master/nicerig2_ex.cpp"><code>nicerig2_ex.cpp</code></a></li>
-<li>all available in the <a href="https://github.com/donotdespair/wombat_cpp4Rapp">presentation GH repository</a></li>
-</ul></li>
-<li>Reach out for help</li>
+<li>Revise <a href="https://github.com/donotdespair/wombat_cpp4fore/tree/master/nice">solutions</a> to our exercises</li>
 <li>Read the documentation of the <strong>C++</strong> libraries you’re about to use</li>
 <li>Study the <strong>Rcpp</strong> family of packages</li>
 <li>Study <strong>openMP</strong> to facilitate parallel computing</li>
 <li>Rewrite the <strong>R</strong> function that is the bottleneck in your code in <strong>C++</strong></li>
-<li>Write an <strong>R</strong> package with <strong>C++</strong> code using <strong>Rcpp</strong> and <strong>RcppArmadillo</strong> <a href="https://github.com/donotdespair/15steps2nicepackage">[15steps2nicepackage]</a></li>
+<li>Use AI tools to help you with coding in <strong>C++</strong></li>
 </ul>
 </section>
-<section id="whats-next-2" class="slide level2" data-background-color="#f9c1ea">
-<h2><span style="color: #006060;">What’s next?</span></h2>
-<p><span class="math display">\[ \]</span></p>
-<h3 id="rewrite-all-your-code-in-rcpp"><span style="color: #006060;">Rewrite all your code in Rcpp!</span></h3>
-<p><span class="math display">\[ \]</span></p>
-<h3 id="nice"><span style="color: #006060;">Nice!</span></h3>
+
+<section>
+<section id="rewrite-all-your-code-in-c" class="title-slide slide level1 center" data-background-color="#f9c1ea">
+<h1><span style="color: #006060;">Rewrite all your code in C++!</span></h1>
+
 </section>
 <section id="section-1" class="slide level2" data-background-color="#f9c1ea">
 <h2></h2>

@@ -33,20 +33,19 @@ yel = "#006060"
 
 ## <span style='color: #006060;'>About me</span> {background-color="#f9c1ea"}
 
-[Tomasz Woźniak](https://github.com/donotdespair)
+### [Tomasz Woźniak](https://github.com/donotdespair)
 
 * **R** enthusiast and specialised user for 18 years
 * **C++** coder since 2021
 * associate editor of the [R Journal](https://journal.r-project.org/)
-* author of **R** packages [**bsvars**](https://bsvars.org/bsvars/), [**bsvarSIGNs**](https://bsvars.org/bsvarSIGNs/), [**bpvars**](https://bsvars.org/bpvars/), [**bvars**](https://bsvars.org/bvars/), and [**StealLikeBayes**](https://bsvars.org/StealLikeBayes/)
+* author of **R** packages
 
-
-![](bsvars.org.png){.absolute top=350 left=25 width="170"}
-![](bsvars.png){.absolute top=350 left=195 width="170"}
-![](bsvarSIGNs.png){.absolute top=350 left=365 width="170"}
-![](bpvars.png){.absolute top=350 left=535 width="170"}
-![](bvars.png){.absolute top=346 left=705 width="175"}
-![](StealLikeBayes.png){.absolute top=350 left=875 width="170"}
+[![](bsvars.org.png){.absolute top=390 left=25 width="170"}](https://bsvars.org/){style="position: static;"}
+[![](bsvars.png){.absolute top=390 left=195 width="170"}](https://bsvars.org/bsvars/){style="position: static;"}
+[![](bsvarSIGNs.png){.absolute top=390 left=365 width="170"}](https://bsvars.org/bsvarSIGNs/){style="position: static;"}
+[![](bpvars.png){.absolute top=390 left=535 width="170"}](https://bsvars.org/bpvars/){style="position: static;"}
+[![](bvars.png){.absolute top=386 left=705 width="175"}](https://bsvars.org/bvars/){style="position: static;"}
+[![](StealLikeBayes.png){.absolute top=390 left=875 width="170"}](https://bsvars.org/StealLikeBayes/){style="position: static;"}
 
 ## <span style='color: #006060;'>Motivation</span> {background-color="#f9c1ea"}
 
@@ -62,25 +61,39 @@ yel = "#006060"
   * **R** code is interpreted and dynamic:\
   *perfect for data analysis*
 
+
+## <span style='color: #006060;'>Motivation</span> {background-color="#f9c1ea"}
+
+::: {style="font-size: 1.4em;" .callout-caution title="Additional resources!"}
+Have a look at my article on [*Simulation Smoother using RcppArmadillo*](https://gallery.rcpp.org/articles/simulation-smoother-using-rcpparmadillo/) at *Rcpp Gallery*.
+:::
+
+
+
 ## <span style='color: #006060;'>Objectives for this session</span> {background-color="#f9c1ea"}
 
 * to facilitate working with **C++** in **R** applications
-* to perform a sequence of exercises
+* to perform a sequence of exercises with application to forecasting with Bayesian autoregressions
 * to focus on:
   * basic programming structures
   * functional programming
   * object types: scalars, vectors, matrices, lists, etc.
   * linear algebra
   * random number generation
-* a first look into **R** package using **C++** code
+* to create a structure for **C++** project
+  * headers and dependencies
+  * **C++** functions from **R** packages
+* to have a first look into an **R** package using **C++** code
 
 ## <span style='color: #006060;'>Materials for this session</span> {background-color="#f9c1ea"}
 
-* Lecture slides
-* **C++** scripts:
-  * [`nicerw.R`](https://github.com/donotdespair/wombat_cpp4Rapp/blob/master/nicerw.R)
-  * [`nicelr.cpp`](https://github.com/donotdespair/wombat_cpp4Rapp/blob/master/nicelr.cpp)
-  * [`nicerig2.cpp`](https://github.com/donotdespair/wombat_cpp4Rapp/blob/master/nicerig2.cpp)
+* workshop slides
+* exercises in **C++**:
+  * [`nice_rw._ex.R`](https://github.com/donotdespair/wombat_cpp4fore/blob/master/nice_ex/nice_rw_ex.R)
+  * [`nice_bar_ex.cpp`](https://github.com/donotdespair/wombat_cpp4fore/blob/master/nice_ex/nice_bar_ex.cpp)
+  * [`nice_forecast_ex.cpp`](https://github.com/donotdespair/wombat_cpp4fore/blob/master/nice_ex/nice_forecast_ex.cpp)
+* materials in the [15 steps to nicepackage](https://github.com/donotdespair/15steps2nicepackage) repository
+* how to contribute to the [StealLikeBayes](https://bsvars.org/StealLikeBayes/) package
 
 ## <span style='color: #006060;'>Learning resources</span> {background-color="#f9c1ea"}
 
@@ -102,9 +115,6 @@ yel = "#006060"
 ## <span style='color: #006060;'>Preparation</span> {background-color="#f9c1ea"}
 
 * Follow the instructions from Section 1.3. by [Eddelbuettel & François (2023)](https://cran.r-project.org/web/packages/Rcpp/vignettes/Rcpp-FAQ.pdf)
-
-$$ $$
-
 * Install a **C++** compiler:
   * Windows: install [**RTools**](https://cran.r-project.org/bin/windows/Rtools/)
   * macOS: install [**Xcode Command Line Tools**](https://www.freecodecamp.org/news/install-xcode-command-line-tools/) and [**gfortran**](https://www.scivision.dev/homebrew-install-fortran-compiler/)
@@ -116,28 +126,23 @@ $$ $$
 install.packages(Rcpp); library(Rcpp)
 install.packages(RcppArmadillo); library(RcppArmadillo)
 ```
-* Check if the installation is successful. Source the file [`nicetry.cpp`](https://github.com/donotdespair/wombat_cpp4Rapp/blob/master/preparation/nicetry.cpp) in RStudio by executing: `Rcpp::sourceCpp("nicetry.cpp")`. If you see a matrix with values 1, 2, and 3 in R, you're good to go for the workshop.
+* Check if the installation is successful by running in **R**:
+```{r}
+Rcpp::cppFunction('NumericVector nice (double n) {return {0,n};}')
+nice(3)
+```
 
 
 
 # <span style='color: #006060;'>The first steps with C++</span> {background-color="#f9c1ea"}
 
-## <span style='color: #006060;'>The first steps with C++</span> {background-color="#f9c1ea"}
-
-Consider the following **C++** applications in **R**:
-
-* Define a **C++** function in an **R** script
-  * promptly available for fast computations
-* Develop a **C++** function in a `.cpp` file
-  * perfect for developing, testing, and benchmarking
-* Use a function from a `*.cpp` file in **R** computations
-  * perfect for elaborate projects
-* Develop an **R** package using **C++** code
-  * perfect for sharing your work with the community
-
 
 ## <span style='color: #006060;'>Define a **C++** function in an **R** script</span> {background-color="#f9c1ea"}
 
+* Write a **C++** function in an **R** script
+* Use `Rcpp::cppFunction()` to enable the function in **R**
+
+A `nice_rw_ex.cpp` file sample contents:
 ```{r rw1}
 Rcpp::cppFunction(                                    # enables your C++ function in R
   depends = "RcppArmadillo",                          # use RcppArmadillo
@@ -149,7 +154,7 @@ Rcpp::cppFunction(                                    # enables your C++ functio
     return DataFrame::create(_["rw"] = rw);           // return a data frame with the vector
   }'
 )
-set.seed(1) 
+
 plot.ts(nicerw(100))                                 # use the function to generate and plot the random walk
 ```
 
@@ -159,13 +164,12 @@ plot.ts(nicerw(100))                                 # use the function to gener
 
 ## <span style='color: #006060;'>Define a **C++** function in an **R** script</span> {background-color="#f9c1ea"}
 
-::: {.callout-caution title="Your turn!"}
+::: {style="font-size: 1.4em;" .callout-caution title="Your turn!"}
 
-1. Copy/paste/modify the **C++** function `nicerw` by the random walk using function `cumsum`.
+1. Copy and paste the function definition above and rename the **C++** function
+2. Replace the for loop with Armadillo's `cumsum` to compute the random walk
+3. Generate random walks using both function and the same seed and compare the outputs
 
-2. Write an **R** function that generates a random walk using functions `rnorm` and `cumsum`, and returns the `vec` vector.
-
-3. Benchmark the two functions using `microbenchmark::microbenchmark()`.
 :::
 
 
@@ -176,7 +180,9 @@ plot.ts(nicerw(100))                                 # use the function to gener
 
 ## <span style='color: #006060;'>Develop a **C++** function in a `.cpp` file</span> {background-color="#f9c1ea"}
 
-A `nicelr.cpp` file sample contents:
+* prepare a `.cpp` file with the **C++** function definition
+* use **R** code chunk to check and benchmark the function
+* use `Rcpp::sourceCpp()` to enable the function in **R**
 
 ```{Rcpp rcpp_df, eval = FALSE}
 #include <RcppArmadillo.h>                            // include RcppArmadillo header
@@ -186,193 +192,122 @@ using namespace Rcpp;                                 // declare namespace for R
 using namespace arma;                                 // declare namespace for Armadillo
 
 // [[Rcpp::export]]                                   // export the following function
-List nicelr (                                         // declare output class and function name
-    vec y,                                            // declare function arguments
-    mat x
+vec nicerw (                                          // declare output class and function name
+    int T                                             // declare arguments
 ) {
-  vec beta_hat = solve(x.t() * x, x.t() * y);         // compute the OLS estimator
-  return List::create(_["beta_hat"] = beta_hat);      // return the output as a list
+  vec rw = randn(T);                                  // generate a vector of random normal variables
+  return cumsum(rw);                                  // return the cumulative sum
 }
 
 /*** R                                    
-x = cbind(rep(1,5),1:5)
-y = x %*% c(1,2) + rnorm(5)
-nicelr(y, x)                                           # use the function for computation in R
-*/
-```
-
-
-## <span style='color: #006060;'>Use a function from a `.cpp` file in **R**</span> {background-color="#f9c1ea"}
-
-* `nicelr.cpp` file contents:
-
-```{Rcpp rcpp_df5, eval = FALSE}
-#include <RcppArmadillo.h>
-// [[Rcpp::depends(RcppArmadillo)]]
-
-using namespace Rcpp;
-using namespace arma;
-
-// [[Rcpp::export]]
-List nicelr (vec y, mat x) {
-  vec beta_hat = solve(x.t() * x, x.t() * y);
-  return List::create(_["beta_hat"] = beta_hat);
-}
-```
-
-* **R** script using the function from `nicelr.cpp`:
-
-```{r nicelist}
-Rcpp::sourceCpp("nicelr.cpp")
-
-x = cbind(rep(1,5),1:5)
-y = x %*% c(1,2) + rnorm(5)
-nicelr(y, x)
-```
-
-
-## <span style='color: #006060;'>Develop a **C++** function in a `.cpp` file</span> {background-color="#f9c1ea"}
-
-::: {.callout-caution title="Your turn!"}
-
-1. Extend the `nicelr` function by computing the estimator of the error term variance to be computed as a real number class `double`:
-
-$$
-\hat\sigma^2 = \frac{1}{T} \left( Y - X\hat\beta \right)'\left( Y - X\hat\beta \right)
-$$
-2. Extend the output `List` to include a new element `sigma2_hat`.
-
-Hint: use functions `.t()`, `.n_elem` and `as_scalar()`.
-:::
-
-
-
-
-
-
-# <span style='color: #006060;'>Some stats with RcppArmadillo</span> {background-color="#f9c1ea"}
-
-
-## <span style='color: #006060;'>Some stats with RcppArmadillo: NIG2 distribution</span> {background-color="#f9c1ea"}
-
-**Normal-inverted gamma 2 distribution.**
-
-Random variables, an $N$-vector $\mathbf{x}$ and a positive scalar, $\sigma^2$, following the normal-inverted gamma 2 distribution with
-
-* an $N$-vector of the mean $\boldsymbol\mu$
-* a positive definite $N\times N$ covariance matrix $\boldsymbol\Sigma$
-* a positive scale $s$ 
-* a positive shape $\nu$ 
-
-$$ $$
-
-**Normal-inverted gamma 2 distribution.**
-\begin{align*}
-\left(\mathbf{x}, \sigma^2\right) &\sim NIG2\left(\boldsymbol\mu, \boldsymbol\Sigma, s, \nu\right)\\[2ex]
-p\left(\mathbf{x}, \sigma^2\right) &= p\left(\mathbf{x} \mid \sigma^2\right)p\left(\sigma^2\right)\\[2ex]
-\sigma^2 &\sim IG2\left(s, \nu\right)\\
-\mathbf{x} \mid \sigma^2 &\sim N\left(\boldsymbol\mu, \sigma^2\boldsymbol\Sigma\right)
-\end{align*}
-
-
-
-
-
-
-
-## <span style='color: #006060;'>Some stats with RcppArmadillo: NIG2 distribution</span> {background-color="#f9c1ea"}
-
-**Normal-inverted gamma 2 distribution.**
-\begin{align*}
-\left(\mathbf{x}, \sigma^2\right) &\sim NIG2\left(\boldsymbol\mu, \boldsymbol\Sigma, s, \nu\right)\\[2ex]
-p\left(\mathbf{x}, \sigma^2\right) &= p\left(\mathbf{x} \mid \sigma^2\right)p\left(\sigma^2\right)\\[2ex]
-\sigma^2 &\sim IG2\left(s, \nu\right)\\
-\mathbf{x} \mid \sigma^2 &\sim N\left(\boldsymbol\mu, \sigma^2\boldsymbol\Sigma\right)
-\end{align*}
-
-$$ $$
-
-To generate a random draw from the normal-inverted gamma 2 distribution:
-
-1. Generate a random draw of $\sigma^{2}$ from $IG2(s, \nu)$
-2. Generate the corresponding random draw of $\mathbf{x}$ from $N\left(\boldsymbol\mu, \sigma^{2}\boldsymbol\Sigma\right)$
-3. Return the pair $\left\{\mathbf{x}, \sigma^2\right\}$
-
-
-
-
-## <span style='color: #006060;'>Some stats with RcppArmadillo: NIG2 distribution</span> {background-color="#f9c1ea"}
-
-$$ $$
-
-To generate a random draw from the normal-inverted gamma 2 distribution:
-
-#### Generate a random draw of $\sigma^{2}$ from $IG2(s, \nu)$
-
-1. Generate a random draw from $\chi^2(\nu)$ and save in `z`
-2. Return `s / z` as a random draw from $IG2(s, \nu)$
-
-#### Generate the corresponding random draw of $\mathbf{x}$ from $N\left(\boldsymbol\mu, \sigma^{2}\boldsymbol\Sigma\right)$
-
-1. Compute the Cholesky decomposition of $\sigma^2\boldsymbol\Sigma$ and save in `L`
-2. Sample an $N$-vector of independent standard normal random variables and save in `y`
-3. Return `mu + L * y` as the random draw from $N\left(\boldsymbol\mu, \sigma^2\boldsymbol\Sigma\right)$
-
-#### Return the pair $\left\{\mathbf{x}, \sigma^2\right\}$
-
-
-
-
-
-
-## <span style='color: #006060;'>Some stats with RcppArmadillo: NIG2 distribution</span> {background-color="#f9c1ea"}
-
-Contents of a `nicerig2.cpp` file:
-
-```{Rcpp nicerig2}
-//| eval: false
-
-#include <RcppArmadillo.h>
-// [[Rcpp::depends(RcppArmadillo)]]
-using namespace arma;
-
-// [[Rcpp::export]]
-double nicerig2 (
-    const double s, 
-    const double nu
-) {
-  double rig2 = s / chi2rnd( nu );
-  return rig2;
-}
-
-/*** R
-nicerig2(1, 3)
+nicerw(10)                                            # use the function for computation in R
 */
 ```
 
 
 
 
+# <span style='color: #006060;'>Bayesian estimation of autoregressions</span> {background-color="#f9c1ea"}
 
 
-## <span style='color: #006060;'>Some stats with RcppArmadillo: NIG2 distribution</span> {background-color="#f9c1ea"}
+## <span style='color: #006060;'>Bayesian estimation of autoregressions</span> {background-color="#f9c1ea"}
 
-::: {.callout-caution title="Your turn!"}
-Complement the `niceig2` function with another one that provides a random draw from the normal-inverted gamma 2 distribution.
+Consider a zero-mean AR(p) model with unit error term variance:
+\begin{align*}
+y_t &= \alpha_1 y_{t-1} + \dots + \alpha_p y_{t-p} + \epsilon_t\\
+\epsilon_t &\sim N(0, 1)
+\end{align*}
+Written in a matrix form as:
+\begin{align*}
+\mathbf{y} &= \mathbf{x}\boldsymbol\alpha + \boldsymbol\epsilon
+\end{align*}
+with the prior distribution:
+\begin{align*}
+\boldsymbol\alpha &\sim N_p\left(\mathbf{0}, \mathbf{V}\right)\\
+\mathbf{V} &= \text{diag}\left((1:p)^{-1}\right)
+\end{align*}
 
-#### Use arguments 
+The posterior distribution of $\boldsymbol\alpha$ is:
+\begin{align*}
+\boldsymbol\alpha \mid \mathbf{y}, \mathbf{x} &\sim N_p\left( \bar{\boldsymbol\alpha}, \bar{\mathbf{V}} \right)\\ 
+\bar{\mathbf{V}} &= \left(\mathbf{x}'\mathbf{x} + \mathbf{V}^{-1}\right)^{-1} \\
+\bar{\boldsymbol\alpha} &= \bar{\mathbf{V}}  \mathbf{x}'\mathbf{y}
+\end{align*}
 
-  * an $N$-vector `mu`
-  * an $N\times N$ positive definite matrix `Sigma`
-  * a positive scalar `s`
-  * a positive scalar `nu`
-  
-#### return a list containing
 
-  * the draw of $\sigma^2$
-  * the draw of $\mathbf{x}$
 
-Get some help [HERE](http://arma.sourceforge.net/docs.html).
+## <span style='color: #006060;'>Bayesian estimation of autoregressions</span> {background-color="#f9c1ea"}
+
+::: {style="font-size: 1.4em;" .callout-caution title="Your turn!"}
+
+1. Download and open file [`nice_ex/nice_bar_ex.cpp`](https://github.com/donotdespair/wombat_cpp4fore/blob/master/nice_ex/nice_bar_ex.cpp)
+2. Analyse the **C++** code and understand the provided elements of function `bar`
+3. Provide missing code to compute the posterior mean $\bar{\boldsymbol\alpha}$
+4. Provide code to sample `S` random draws from the normal posterior distribution of $\boldsymbol\alpha$
+5. Do the same for the **R** function `bar_r` in the **R** chunk at the end of the file
+6. Compare the outputs of both functions and benchmark their performance
+
+**Hints:** 
+
+* use **armdillo** functions: `*` and `trans` for matrix operations, and `mvnrnd`
+* consult the [armadillo documentation](https://arma.sourceforge.net/docs.html) for more details.
+
+:::
+
+
+
+
+
+
+# <span style='color: #006060;'>Bayesian forecasting with ARs</span> {background-color="#f9c1ea"}
+
+
+## <span style='color: #006060;'>Bayesian forecasting with ARs</span> {background-color="#f9c1ea"}
+
+Model-based one-step-ahead predictive density is normal:
+\begin{align*}
+p\left(y_{t+1} \mid \boldsymbol\alpha, y_t, \dots, y_{t-p+1}\right) &= N\left(\alpha_1 y_{t} + \dots + \alpha_p y_{t-p+1}, 1\right)
+\end{align*}
+The joint Bayesian predictive density $h$ periods ahead is:
+\begin{align*}
+p\left(y_{t+1}, \dots, y_{t+h} \mid \mathbf{y}, \mathbf{x}\right) &= \int p\left(y_{T+h}, \dots, y_{T+1} \mid \boldsymbol\alpha, \mathbf{y}, \mathbf{x}\right) p(\boldsymbol\alpha \mid \mathbf{y}, \mathbf{x}) d\boldsymbol\alpha\\
+=\int 
+p&\left(y_{T+h} \mid \boldsymbol\alpha, y_{T+h-1}, \dots, y_{T+h-p}\right) \times\\
+&\dots \\
+p&\left(y_{T+1} \mid \boldsymbol\alpha, y_{T}, \dots, y_{T-p+1}\right) \times\\
+p&(\boldsymbol\alpha \mid \mathbf{y}, \mathbf{x}) d\boldsymbol\alpha
+\end{align*}
+
+
+
+
+## <span style='color: #006060;'>Bayesian forecasting with ARs</span> {background-color="#f9c1ea"}
+
+The numerical integration procedure to sample random draws from the joint predictive density, $p\left(y_{T+1}, \dots, y_{T+h} \mid \mathbf{y}, \mathbf{x}\right)$, is as follows:
+
+1. Sample `S` random draws from the posterior distribution of $\boldsymbol\alpha$ and obtain $\left\{\boldsymbol\alpha^{(s)}\right\}_{s=1}^S$
+2. For each draw $\boldsymbol\alpha^{(s)}$, sample the corresponding random draw from the predictive density:
+  - Sample $y_{T+1}^{(s)}$ from $N_p\left(\alpha_1^{(s)} y_{T} + \dots + \alpha_p^{(s)} y_{T-p+1}, 1\right)$
+  - Sample $y_{T+2}^{(s)}$ from $N_p\left(\alpha_1^{(s)} y_{T+1}^{(s)} + \alpha_2^{(s)} y_{T} + \dots + \alpha_p^{(s)} y_{T-p+2}, 1\right)$
+  - Continue the above steps until $y_{T+h}^{(s)}$ is sampled
+4. Return a sample from the predictive density $\left\{y_{T+1}^{(s)}, \dots, y_{T+h}^{(s)}\right\}_{s=1}^S$
+
+
+
+
+
+
+## <span style='color: #006060;'>Bayesian forecasting with ARs</span> {background-color="#f9c1ea"}
+
+::: {style="font-size: 1.4em;" .callout-caution title="Your turn!"}
+
+1. Download and open file [`nice_ex/nice_forecast_ex.cpp`](https://github.com/donotdespair/wombat_cpp4fore/blob/master/nice_ex/nice_forecast_ex.cpp)
+2. Analyse the **C++** code and understand the provided  function `forecast` implementing the above procedure
+3. Modify the **C++** function `forecast_truncated` to sample from the predictive density being the truncated normal distribution
+  - Step 1: Install the **RcppTN** package in **R**
+  - Step 2: Include  package **RcppTN** as the dependency in the file: include its header file
+  - Step 3: Use **C++** function `rtn1` from package **RcppTN** to implement the truncated normal distribution sampler
+
 :::
 
 
@@ -381,27 +316,34 @@ Get some help [HERE](http://arma.sourceforge.net/docs.html).
 
 
 
+# <span style='color: #006060;'>15 steps to nicepackage</span> {background-color="#f9c1ea"}
 
+## <span style='color: #006060;'>15 steps to nicepackage</span> {background-color="#f9c1ea"}
 
+::: {style="font-size: 1.4em;" .callout-caution title="Create an **R** package with **C++** code!"}
 
+1. Download file [`nicepackage`](https://github.com/donotdespair/15steps2nicepackage/blob/master/nicepackage.R) from the [15steps2nicepackage](https://github.com/donotdespair/15steps2nicepackage) repository
+2. Follow the instructions in the file to create an **R** package with **C++** code that passess the checks!
 
-
-
-
-
-
-
-
-
-
-
-
-## <span style='color: #006060;'>Some stats with RcppArmadillo: simulation smoother</span> {background-color="#f9c1ea"}
-
-::: {.callout-caution title="Additional resources!"}
-Have a look at my article on [*Simulation Smoother using RcppArmadillo*](https://gallery.rcpp.org/articles/simulation-smoother-using-rcpparmadillo/) at *Rcpp Gallery*.
 :::
 
+
+
+
+
+# <span style='color: #006060;'>Steal Like Bayes!</span> {background-color="#f9c1ea"}
+
+## <span style='color: #006060;'>Steal Like Bayes!</span> {background-color="#f9c1ea"}
+
+::: {style="font-size: 1.4em;" .callout-caution title="Contribute to an **R** package **StealLikeBayes**!"}
+
+1. Read section *how to contribute* to the [StealLikeBayes](https://bsvars.org/StealLikeBayes/) package
+2. Find a function to steal!
+3. Use AI to work on your PR and become an author of the package!
+
+:::
+
+[![](StealLikeBayes.png){.absolute top=450 left=600 width="450"}](https://bsvars.org/StealLikeBayes/){style="position: static;"}
 
 
 
@@ -409,37 +351,18 @@ Have a look at my article on [*Simulation Smoother using RcppArmadillo*](https:/
 
 # <span style='color: #006060;'>What's next?</span> {background-color="#f9c1ea"}
 
-## <span style='color: #006060;'>What's next?</span> {background-color="#f9c1ea"}
-
 * Keep programming in **C++** for **R** applications
-* Revise solutions to our exercises:
-  * [`nicerw_ex.R`](https://github.com/donotdespair/wombat_cpp4Rapp/blob/master/nicerw_ex.R)
-  * [`nicelr_ex.cpp`](https://github.com/donotdespair/wombat_cpp4Rapp/blob/master/nicelr_ex.cpp)
-  * [`nicerig2_ex.cpp`](https://github.com/donotdespair/wombat_cpp4Rapp/blob/master/nicerig2_ex.cpp)
-  * all available in the [presentation GH repository](https://github.com/donotdespair/wombat_cpp4Rapp)
-* Reach out for help
+* Revise [solutions](https://github.com/donotdespair/wombat_cpp4fore/tree/master/nice) to our exercises
 * Read the documentation of the **C++** libraries you're about to use
 * Study the **Rcpp** family of packages
 * Study **openMP** to facilitate parallel computing
 * Rewrite the **R** function that is the bottleneck in your code in **C++**
-* Write an **R** package with **C++** code using **Rcpp** and **RcppArmadillo** [[15steps2nicepackage]](https://github.com/donotdespair/15steps2nicepackage)
+* Use AI tools to help you with coding in **C++**
 
 
 
 
-
-
-
-
-## <span style='color: #006060;'>What's next?</span> {background-color="#f9c1ea"}
-
-$$ $$
-
-### <span style='color: #006060;'>Rewrite all your code in Rcpp!</span>
-
-$$ $$
-
-### <span style='color: #006060;'>Nice!</span>
+# <span style='color: #006060;'>Rewrite all your code in C++!</span> {background-color="#f9c1ea"}
 
 
 
